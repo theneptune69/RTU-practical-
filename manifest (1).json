@@ -1,0 +1,25 @@
+{
+  "name": "Prince Kumar • RTU Chemistry Practical Studio",
+  "short_name": "ChemLab 3D",
+  "description": "RTU-NEP 2020 Engineering Chemistry Lab (CDPC102) — 8 Live 3D Experiments, Labelled Diagrams, Equipment Q&A & Viva Center.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7fa",
+  "theme_color": "#111318",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='25%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23dbeafe'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='%23111318'/%3E%3Ccircle cx='96' cy='96' r='64' fill='url(%23g)'/%3E%3Ctext x='96' y='110' font-family='Arial,sans-serif' font-size='48' font-weight='700' text-anchor='middle' fill='%23111318'%3EPK%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='25%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23dbeafe'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23111318'/%3E%3Ccircle cx='256' cy='256' r='172' fill='url(%23g)'/%3E%3Ctext x='256' y='294' font-family='Arial,sans-serif' font-size='128' font-weight='700' text-anchor='middle' fill='%23111318'%3EPK%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
