@@ -10,7 +10,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-theme="pearl-blue">
+<body <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+  data-theme="pearl-blue">
   <div class="app-shell">
     <!-- Left Collapsible Sidebar -->
     <aside id="sidebar" class="sidebar closed-mobile lg:translate-x-0">
@@ -63,7 +70,8 @@
         <div class="flex items-center gap-2">
           <input id="global-search" type="text" placeholder="Search practical, chemical, viva..."
             class="hidden sm:block w-56 md:w-64 rounded-full px-4 py-1.5 text-xs border focus:outline-none"
-            style="background:var(--surface-solid);border-color:var(--border);color:var(--text);" />
+            style="background:var(--surface-solid);border-color:var(--border);color:
+              0
           <button id="quick-live-btn" class="chip-btn">Live 3D</button>
           <button id="quick-viva-btn" class="chip-btn">Quiz</button>
         </div>
