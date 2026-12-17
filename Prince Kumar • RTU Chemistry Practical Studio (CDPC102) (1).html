@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince Kumar • RTU Chemistry Practical Studio (CDPC102)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="pearl-blue">
+  <div class="app-shell">
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar closed-mobile lg:translate-x-0">
+      <div class="flex items-center justify-between px-2 pb-2 border-b" style="border-color:var(--border);">
+        <div>
+          <div class="text-sm font-bold tracking-tight" style="color:var(--text);">Prince Kumar</div>
+          <div class="text-[11px]" style="color:var(--muted);">CDPC102 &bull; RTU Lab</div>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden chip-btn !px-2.5 !py-1 text-xs">Close</button>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="space-y-1">
+        <button class="nav-item active" data-view="home"><span>Home</span><span class="text-[11px] opacity-70">Pro</span></button>
+        <button class="nav-item" data-view="live3d"><span>Live 3D Experiments</span><span class="text-[11px] opacity-70">Video</span></button>
+        <button class="nav-item" data-view="diagrams"><span>All Diagrams</span><span class="text-[11px] opacity-70">8</span></button>
+        <button class="nav-item" data-view="equipment"><span>Equipment &amp; Q&amp;A</span><span class="text-[11px] opacity-70">12</span></button>
+        <button class="nav-item" data-view="viva"><span>Viva &amp; Quiz Center</span><span class="text-[11px] opacity-70">55+</span></button>
+        <button class="nav-item" data-view="basics"><span>Lab Basics &amp; Formulas</span><span class="text-[11px] opacity-70">Notes</span></button>
+      </nav>
+
+      <div class="nav-section-label mt-2">8 RTU Practicals</div>
+      <div id="sidebar-exp-list" class="space-y-1"></div>
+
+      <div class="mt-auto pt-3 border-t space-y-2 px-1" style="border-color:var(--border);">
+        <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--muted);">
+          <span>Calm Theme</span>
+          <span id="sidebar-progress">0 / 8 Done</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="theme-dot" data-theme-pick="pearl-blue" style="background:linear-gradient(135deg,#ffffff,#60a5fa)" title="Pearl Blue"></button>
+          <button class="theme-dot" data-theme-pick="pearl-mint" style="background:linear-gradient(135deg,#f4f9f7,#2dd4bf)" title="Pearl Mint"></button>
+          <button class="theme-dot" data-theme-pick="pearl-lavender" style="background:linear-gradient(135deg,#f7f6fb,#a78bfa)" title="Pearl Lavender"></button>
+          <button class="theme-dot" data-theme-pick="dark-glass" style="background:linear-gradient(135deg,#0c111d,#60a5fa)" title="Dark Glass"></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <!-- Sticky Top Bar -->
+      <header class="topbar">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" class="lg:hidden chip-btn">Menu</button>
+          <div class="min-w-0">
+            <div id="topbar-title" class="text-sm sm:text-base font-bold truncate" style="color:var(--text);">Chemistry Practical Studio</div>
+            <div id="topbar-sub" class="text-[11px] truncate" style="color:var(--muted);">RTU-NEP 2020 &bull; B.Tech 1st Year &bull; CDPC102</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="global-search" type="text" placeholder="Search practical, chemical, viva..."
+            class="hidden sm:block w-56 md:w-64 rounded-full px-4 py-1.5 text-xs border focus:outline-none"
+            style="background:var(--surface-solid);border-color:var(--border);color:var(--text);" />
+          <button id="quick-live-btn" class="chip-btn">Live 3D</button>
+          <button id="quick-viva-btn" class="chip-btn">Quiz</button>
+        </div>
+      </header>
+
+      <div id="search-panel" class="hidden max-w-xl mx-auto px-4 mt-2">
+        <div id="search-list" class="card p-3 space-y-1 max-h-72 overflow-y-auto"></div>
+      </div>
+
+      <main class="content-wrap">
+        <!-- HOME VIEW (Calm Pro-iPhone Centered Orb Design) -->
+        <section id="view-home" class="space-y-8 py-6 sm:py-10">
+          <div class="text-center space-y-6 max-w-xl mx-auto">
+            <div class="hero-orb-wrap">
+              <div class="hero-orb" aria-label="3D iridescent pearl glass bubble"></div>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight" style="color:var(--text);">Prince Kumar</h1>
+              <p class="text-sm sm:text-base" style="color:var(--muted);">
+                B.Tech CSE &bull; RTU-NEP 2020 &bull; Engineering Chemistry Lab (CDPC102)
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <button data-goto="live3d" class="pill-dark w-full sm:w-auto">Start Live 3D Experiments</button>
+              <button data-goto="diagrams" class="pill-light w-full sm:w-auto">Browse All 8 Diagrams</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+              <button data-goto="equipment" class="chip-btn">Equipment Q&amp;A (12)</button>
+              <button data-goto="viva" class="chip-btn">Viva Center (55+)</button>
+              <button data-goto="basics" class="chip-btn">Lab Formulas &amp; Basics</button>
+            </div>
+          </div>
+
+          <!-- Quick 8 Practical Cards Grid -->
+          <div class="space-y-3 pt-4">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-base sm:text-lg font-bold" style="color:var(--text);">All 8 Prescribed Practicals</h2>
+              <span id="home-done-label" class="text-xs font-semibold" style="color:var(--muted);">0 / 8 Completed</span>
+            </div>
+            <div id="home-exp-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- SINGLE EXPERIMENT DETAIL VIEW -->
+        <section id="view-experiment" class="hidden-view space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <button data-goto="home" class="text-xs font-semibold hover:underline" style="color:var(--accent);">&larr; Back to Home</button>
+              <h2 id="exp-detail-title" class="text-2xl font-bold mt-1" style="color:var(--text);"></h2>
+              <p id="exp-detail-aim" class="text-sm mt-1" style="color:var(--muted);"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="exp-open-3d-btn" class="pill-dark !py-2.5 !px-5 !text-xs">Watch Live 3D</button>
+              <button id="exp-mark-btn" class="pill-light !py-2.5 !px-5 !text-xs">Mark Done</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="card p-5 space-y-3">
+                <h3 class="text-sm font-bold" style="color:var(--text);">Simple Theory &amp; Principle</h3>
+                <p id="exp-theory" class="text-sm leading-relaxed" style="color:var(--muted);"></p>
+                <div id="exp-reactions" class="rounded-2xl p-3.5 text-xs font-semibold space-y-1" style="background:var(--accent-soft);color:var(--text);"></div>
+              </div>
+              <div class="card p-5 space-y-3">
+                <h3 class="text-sm font-bold" style="color:var(--text);">Step-by-Step Procedure</h3>
+                <ol id="exp-procedure" class="space-y-2 text-sm list-decimal pl-5" style="color:var(--muted);"></ol>
+              </div>
+              <div class="card p-5 space-y-3">
+                <h3 class="text-sm font-bold" style="color:var(--text);">Observation Table &amp; Result</h3>
+                <div id="exp-table-wrap" class="overflow-x-auto"></div>
+                <div id="exp-calc-wrap" class="pt-2"></div>
+                <div id="exp-result" class="rounded-2xl p-3 text-xs font-bold" style="background:var(--accent-soft);color:var(--text);"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="card p-4 diagram-card space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold" style="color:var(--text);">Labelled Diagram</h3>
+                  <button id="exp-zoom-diag-btn" class="chip-btn !py-1 !px-3 !text-[11px]">Expand</button>
+                </div>
+                <div id="exp-diagram-slot" class="rounded-2xl overflow-hidden bg-white p-2 border" style="border-color:var(--border);"></div>
+              </div>
+
+              <div class="card p-5 space-y-2 text-xs">
+                <div><strong style="color:var(--text);">Apparatus:</strong> <span id="exp-apparatus" style="color:var(--muted);"></span></div>
+                <div><strong style="color:var(--text);">Chemicals:</strong> <span id="exp-chemicals" style="color:var(--muted);"></span></div>
+                <div class="pt-2 border-t" style="border-color:var(--border);">
+                  <strong style="color:var(--text);">Precautions:</strong>
+                  <ul id="exp-precautions" class="list-disc pl-4 mt-1 space-y-1" style="color:var(--muted);"></ul>
+                </div>
+              </div>
+
+              <div class="card p-5 space-y-2.5">
+                <h3 class="text-sm font-bold" style="color:var(--text);">Examiner &amp; Viva Q&amp;A</h3>
+                <div id="exp-viva-slot" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEDICATED LIVE 3D VIDEO EXPERIMENTS PAGE -->
+        <section id="view-live3d" class="hidden-view space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold" style="color:var(--text);">Live 3D Video Experiments</h2>
+              <p class="text-sm" style="color:var(--muted);">Drag to rotate 360&deg; &bull; Select any practical to watch animated reactions, colour shifts, heating &amp; crystallisation.</p>
+            </div>
+            <div id="live3d-pills" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="card p-4 sm:p-5 space-y-4">
+            <div class="stage-box" id="stage-box">
+              <div id="three-host" class="w-full h-full"></div>
+              <div class="pointer-events-none absolute left-4 right-4 bottom-4 rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
+                style="background:rgba(15,23,42,0.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.16);color:#fff;">
+                <div class="min-w-0">
+                  <div id="sim-stage-name" class="text-[11px] uppercase tracking-wider font-bold text-sky-300">Experiment 01</div>
+                  <div id="sim-stage-caption" class="text-xs sm:text-sm font-medium truncate">Tap Play Live 3D to start animated demonstration.</div>
+                </div>
+                <div id="sim-readout" class="shrink-0 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tabular-nums">0.0 mL</div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <input id="sim-slider" type="range" min="0" max="100" value="0" class="w-full accent-blue-500 cursor-pointer" />
+                <span id="sim-pct" class="text-xs font-bold tabular-nums w-10 text-right" style="color:var(--muted);">0%</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                  <button id="sim-play-btn" class="pill-dark !py-2.5 !px-6 !text-xs">Play Live 3D</button>
+                  <button id="sim-step-btn" class="pill-light !py-2.5 !px-4 !text-xs">Next Step</button>
+                  <button id="sim-reset-btn" class="pill-light !py-2.5 !px-4 !text-xs">Reset</button>
+                </div>
+                <div class="flex items-center gap-2 text-xs" style="color:var(--muted);">
+                  <span>Speed</span>
+                  <select id="sim-speed" class="rounded-full px-3 py-1.5 border text-xs font-semibold" style="background:var(--surface-solid);border-color:var(--border);color:var(--text);">
+                    <option value="0.6">0.6x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.8">1.8x</option>
+                  </select>
+                </div>
+              </div>
+              <div id="sim-modes" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALL DIAGRAMS GALLERY PAGE -->
+        <section id="view-diagrams" class="hidden-view space-y-5">
+          <div>
+            <h2 class="text-2xl font-bold" style="color:var(--text);">All 8 Labelled Lab Diagrams</h2>
+            <p class="text-sm" style="color:var(--muted);">Clean, textbook-grade SVG diagrams ready for notebook drawing and viva identification.</p>
+          </div>
+          <div id="diagrams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- EQUIPMENT & ALL Q&A PAGE -->
+        <section id="view-equipment" class="hidden-view space-y-5">
+          <div>
+            <h2 class="text-2xl font-bold" style="color:var(--text);">Lab Equipment &amp; Teacher Q&amp;A</h2>
+            <p class="text-sm" style="color:var(--muted);">Every major apparatus used across your 8 RTU practicals, with function, handling care, and probable viva questions.</p>
+          </div>
+          <div id="equipment-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- VIVA & QUIZ CENTER PAGE -->
+        <section id="view-viva" class="hidden-view space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold" style="color:var(--text);">Viva &amp; Teacher Q&amp;A Center</h2>
+              <p class="text-sm" style="color:var(--muted);">Filter questions by experiment or launch interactive flashcard quiz mode.</p>
+            </div>
+            <button id="launch-flashcard-btn" class="pill-dark !py-2.5 !px-5 !text-xs">Start Flashcard Quiz</button>
+          </div>
+          <div id="viva-filter-bar" class="flex flex-wrap gap-2"></div>
+          <div id="viva-all-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- LAB BASICS PAGE -->
+        <section id="view-basics" class="hidden-view space-y-5">
+          <div>
+            <h2 class="text-2xl font-bold" style="color:var(--text);">General Lab Basics &amp; Definitions</h2>
+            <p class="text-sm" style="color:var(--muted);">Core definitions, volumetric formulas, and lab safety rules frequently asked at the start of viva.</p>
+          </div>
+          <div id="basics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="hidden-view modal-backdrop">
+    <div class="card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="modal-title" class="text-lg font-bold" style="color:var(--text);">Details</h3>
+        <button id="modal-close" class="chip-btn">Close</button>
+      </div>
+      <div id="modal-body" class="space-y-3 text-sm" style="color:var(--muted);"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden-view toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
